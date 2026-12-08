@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Findr - Chitkara Campus Lost & Found | Made by Ashish Ohri</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f6;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background-color: #0b4f4a;
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #f59e0b;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 15px;
+    }
+
+    nav a:hover { color: #f59e0b; }
+
+    .auth-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-badge {
+      background-color: #136f68;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-orange { background-color: #f59e0b; color: white; }
+    .btn-white { background-color: white; color: #0b4f4a; }
+    .btn-teal { background-color: #0b4f4a; color: white; }
+    .btn-red { background-color: #dc2626; color: white; padding: 5px 10px; font-size: 12px; }
+    .btn-green { background-color: #059669; color: white; padding: 5px 10px; font-size: 12px; }
+
+    /* Hero Section */
+    .hero {
+      background-color: #0b4f4a;
+      color: white;
+      padding: 50px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .hero-text { max-width: 550px; }
+    .hero-text h1 { font-size: 38px; margin-bottom: 15px; line-height: 1.2; }
+    .hero-text p { color: #d1fae5; margin-bottom: 20px; }
+
+    .hero-box {
+      background-color: #fef3c7;
+      color: #0b4f4a;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 340px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0b4f4a;
+      margin-bottom: 20px;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .search-bar input, .search-bar select {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    /* Cards Grid */
+    .items-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      width: 310px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .badge-lost { background-color: #fee2e2; color: #b91c1c; }
+    .badge-found { background-color: #d1fae5; color: #047857; }
+    .badge-claimed { background-color: #e5e7eb; color: #374151; }
+
+    .card h3 { margin-bottom: 6px; }
+    .card p { font-size: 14px; color: #555; margin-bottom: 8px; }
+    .card-meta { font-size: 12px; color: #777; margin-top: 8px; border-top: 1px solid #eee; padding-top: 8px; }
+    .admin-controls { margin-top: 10px; display: flex; gap: 8px; }
+
+    /* Form Section */
+    .form-section {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .login-warning {
+      background-color: #fef3c7;
+      color: #92400e;
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    /* Login Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      width: 92%;
+      max-width: 430px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px; right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .demo-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .quick-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    footer {
+      background-color: #0b4f4a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .credit {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #f59e0b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">🔍 Findr</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#browse">Browse Items</a>
+      <a href="#report">Report Item</a>
+    </nav>
+    <div class="auth-area" id="authArea">
+      <button type="button" class="btn btn-orange" id="openLoginBtn">Login / Sign Up</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Lost Something On Campus?<br>Let's Help You Find It</h1>
+      <p>Post, search, or report lost and found items at Chitkara University. Log in with your <strong>@chitkara.edu.in</strong> ID to get started.</p>
+      <a href="#report" class="btn btn-white">Report an Item</a>
+      <a href="#browse" class="btn btn-orange">Browse Items</a>
+    </div>
+    <div class="hero-box">
+      <h3>🔐 Role-Based Access</h3>
+      <p style="font-size: 14px; margin-top: 8px;">
+        <strong>Students:</strong> Post lost/found reports & view contact details.<br><br>
+        <strong>Admin:</strong> Verify claims & remove resolved posts.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" id="browse">
+    <h2>Campus Lost & Found Board</h2>
+
+    <!-- Live Search & Filter -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by item or location...">
+      <select id="typeFilter">
+        <option value="ALL">All Statuses</option>
+        <option value="LOST">Lost Only</option>
+        <option value="FOUND">Found Only</option>
+        <option value="CLAIMED">Claimed</option>
+      </select>
+    </div>
+
+    <!-- Dynamic Item Cards -->
+    <div class="items-grid" id="itemsGrid"></div>
+
+    <!-- Submit Report Form -->
+    <section class="form-section" id="report">
+      <h2>Report a Lost or Found Item</h2>
+      <div id="loginWarning" class="login-warning">
+        ⚠️ Please <strong>Login</strong> with your <strong>@chitkara.edu.in</strong> account first to submit a report.
+      </div>
+      <form id="reportForm">
+        <div class="form-group">
+          <label>Report Type</label>
+          <select id="itemType" required>
+            <option value="LOST">I Lost an Item</option>
+            <option value="FOUND">I Found an Item</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="itemName" placeholder="e.g., Black Dell Laptop Bag" required>
+        </div>
+
+        <div class="form-group">
+          <label>Campus Location</label>
+          <input type="text" id="itemLocation" placeholder="e.g., Turing Block, 2nd Floor" required>
+        </div>
+
+        <div class="form-group">
+          <label>Upload Photograph (Optional)</label>
+          <input type="file" id="itemPhoto" accept="image/*">
+        </div>
+
+        <div class="form-group">
+          <label>Description & Contact Info</label>
+          <textarea id="itemDesc" rows="3" placeholder="Describe the item and how to reach you..." required></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-orange" style="width: 100%; padding: 12px;">Submit Report</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Login / Register Modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModalBtn">&times;</span>
+      <h2 id="modalTitle">Chitkara Portal Login</h2>
+
+      <div class="demo-box">
+        <strong>Chitkara Demo Accounts:</strong><br>
+        Student: <code>student@chitkara.edu.in</code> / <code>1234</code><br>
+        Admin: <code>admin@chitkara.edu.in</code> / <code>admin123</code>
+        <div class="quick-btns">
+          <button type="button" class="btn btn-teal" id="quickStudentBtn" style="flex:1; font-size:12px;">1-Click Student Login</button>
+          <button type="button" class="btn btn-orange" id="quickAdminBtn" style="flex:1; font-size:12px;">1-Click Admin Login</button>
+        </div>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group" id="nameGroup" style="display: none;">
+          <label>Full Name</label>
+          <input type="text" id="authName" placeholder="e.g., Ashish Ohri">
+        </div>
+
+        <div class="form-group">
+          <label>Chitkara Email</label>
+          <input type="email" id="authEmail" placeholder="name@chitkara.edu.in" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="authPassword" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-orange" style="width: 100%; padding: 10px;" id="authSubmitBtn">Login</button>
+      </form>
+
+      <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+        <span id="toggleText">New student?</span>
+        <a href="#" id="toggleLink">Create an Account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 The Lost Corner (Findr) - Chitkara University Lost & Found Portal</p>
+    <p class="credit">Made by Ashish Ohri (Uni Student)</p>
+  </footer>
+
+  <script>
+    // Safe Storage Wrapper (works even if browser blocks localStorage on local files)
+    const memoryStore = {};
+    function getStoredData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return memoryStore[key] || fallback;
+      }
+    }
+    function setStoredData(key, value) {
+      memoryStore[key] = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Fallback silently to memoryStore
+      }
+    }
+
+    // Default Chitkara Users
+    const defaultUsers = [
+      { name: "Ashish Ohri (Student)", email: "student@chitkara.edu.in", password: "1234", role: "student" },
+      { name: "Campus Security", email: "admin@chitkara.edu.in", password: "admin123", role: "admin" }
+    ];
+
+    // Default Lost & Found Items
+    const defaultItems = [
+      {
+        id: 1,
+        type: "LOST",
+        name: "Black Dell Laptop Bag",
+        location: "Turing Block, 2nd Floor",
+        desc: "Contains a blue notebook and charger. Contact: 98765-43210",
+        postedBy: "Ashish Ohri (Student)",
+        image: ""
+      },
+      {
+        id: 2,
+        type: "FOUND",
+        name: "Chitkara University ID Card",
+        location: "Square One Cafeteria",
+        desc: "Found near billing counter. Submitted to Admin Security Desk.",
+        postedBy: "Campus Security",
+        image: ""
+      }
+    ];
+
+    let users = getStoredData("findr_cu_users_v5", defaultUsers);
+    let items = getStoredData("findr_cu_items_v5", defaultItems);
+    let currentUser = getStoredData("findr_cu_user_v5", null);
+    let isRegisterMode = false;
+
+    function saveAll() {
+      setStoredData("findr_cu_users_v5", users);
+      setStoredData("findr_cu_items_v5", items);
+      setStoredData("findr_cu_user_v5", currentUser);
+    }
+
+    function openModal() {
+      document.getElementById("authModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("authModal").style.display = "none";
+    }
+
+    function updateUI() {
+      const authArea = document.getElementById("authArea");
+      const loginWarning = document.getElementById("loginWarning");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (currentUser) {
+        const roleLabel = currentUser.role === "admin" ? "🛡️ ADMIN" : "🎓 STUDENT";
+        authArea.innerHTML = `
+          <span class="user-badge">${roleLabel}: ${currentUser.name}</span>
+          <button type="button" class="btn btn-white" id="logoutBtn">Logout</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          currentUser = null;
+          saveAll();
+          updateUI();
+        });
+        loginWarning.style.display = "none";
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = "1";
+      } else {
+        authArea.innerHTML = `<button type="button" class="btn btn-orange" id="openLoginBtn">Login / Sign Up</button>`;
+        document.getElementById("openLoginBtn").addEventListener("click", openModal);
+        loginWarning.style.display = "block";
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = "0.6";
+      }
+      renderItems();
+    }
+
+    function renderItems() {
+      const grid = document.getElementById("itemsGrid");
+      const searchText = document.getElementById("searchInput").value.toLowerCase();
+      const filterType = document.getElementById("typeFilter").value;
+
+      grid.innerHTML = "";
+
+      const filtered = items.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(searchText) || item.location.toLowerCase().includes(searchText);
+        const matchesType = filterType === "ALL" || item.type === filterType;
+        return matchesSearch && matchesType;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "<p>No matching items found.</p>";
+        return;
+      }
+
+      filtered.forEach(item => {
+        let badgeClass = "badge-lost";
+        if (item.type === "FOUND") badgeClass = "badge-found";
+        if (item.type === "CLAIMED") badgeClass = "badge-claimed";
+
+        const descriptionText = currentUser
+          ? `<p>${item.desc}</p>`
+          : `<p style="color:#b45309; font-style:italic;">🔒 Log in with @chitkara.edu.in to view contact details.</p>`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ""}
+            <span class="badge ${badgeClass}">${item.type}</span>
+            <h3>${item.name}</h3>
+            <p><strong>Location:</strong> ${item.location}</p>
+            ${descriptionText}
+          </div>
+          <div>
+            <div class="card-meta">Posted by: ${item.postedBy}</div>
+            ${currentUser && currentUser.role === "admin" ? `
+              <div class="admin-controls">
+                ${item.type !== "CLAIMED" ? `<button type="button" class="btn btn-green claim-btn">✓ Mark Claimed</button>` : ""}
+                <button type="button" class="btn btn-red delete-btn">Delete</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+
+        if (currentUser && currentUser.role === "admin") {
+          const claimBtn = card.querySelector(".claim-btn");
+          if (claimBtn) {
+            claimBtn.addEventListener("click", () => {
+              items = items.map(i => i.id === item.id ? { ...i, type: "CLAIMED" } : i);
+              saveAll();
+              renderItems();
+            });
+          }
+          const deleteBtn = card.querySelector(".delete-btn");
+          if (deleteBtn) {
+            deleteBtn.addEventListener("click", () => {
+              items = items.filter(i => i.id !== item.id);
+              saveAll();
+              renderItems();
+            });
+          }
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("searchInput").addEventListener("input", renderItems);
+    document.getElementById("typeFilter").addEventListener("change", renderItems);
+
+    // 1-Click Demo Logins
+    document.getElementById("quickStudentBtn").addEventListener("click", () => {
+      currentUser = defaultUsers[0];
+      saveAll();
+      closeModal();
+      updateUI();
+    });
+
+    document.getElementById("quickAdminBtn").addEventListener("click", () => {
+      currentUser = defaultUsers[1];
+      saveAll();
+      closeModal();
+      updateUI();
+    });
+
+    // Toggle Login / Sign Up
+    document.getElementById("toggleLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("modalTitle").innerText = isRegisterMode ? "Chitkara Student Sign Up" : "Chitkara Portal Login";
+      document.getElementById("nameGroup").style.display = isRegisterMode ? "block" : "none";
+      document.getElementById("authSubmitBtn").innerText = isRegisterMode ? "Create Account" : "Login";
+      document.getElementById("toggleText").innerText = isRegisterMode ? "Already have an account?" : "New student?";
+      document.getElementById("toggleLink").innerText = isRegisterMode ? "Login here" : "Create an Account";
+    });
+
+    // Manual Login / Sign Up Form
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const password = document.getElementById("authPassword").value.trim();
+
+      if (isRegisterMode) {
+        if (!email.endsWith("@chitkara.edu.in")) {
+          alert("Please use a valid @chitkara.edu.in email address!");
+          return;
+        }
+        const name = document.getElementById("authName").value.trim() || "Chitkara Student";
+        if (users.some(u => u.email === email)) {
+          alert("Email already registered!");
+          return;
+        }
+        const newUser = { name, email, password, role: "student" };
+        users.push(newUser);
+        currentUser = newUser;
+        saveAll();
+        closeModal();
+        updateUI();
+      } else {
+        const foundUser = users.find(u => u.email === email && u.password === password);
+        if (!foundUser) {
+          alert("Invalid email or password! Use student@chitkara.edu.in / 1234 or click the 1-Click Login buttons.");
+          return;
+        }
+        currentUser = foundUser;
+        saveAll();
+        closeModal();
+        updateUI();
+      }
+    });
+
+    // Submit Lost/Found Report Form
+    document.getElementById("reportForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        openModal();
+        return;
+      }
+
+      const type = document.getElementById("itemType").value;
+      const name = document.getElementById("itemName").value;
+      const location = document.getElementById("itemLocation").value;
+      const desc = document.getElementById("itemDesc").value;
+      const photoInput = document.getElementById("itemPhoto");
+
+      const addNewItem = (imageData) => {
+        items.unshift({
+          id: Date.now(),
+          type,
+          name,
+          location,
+          desc,
+          postedBy: currentUser.name,
+          image: imageData
+        });
+        saveAll();
+        renderItems();
+        document.getElementById("reportForm").reset();
+        document.getElementById("browse").scrollIntoView({ behavior: "smooth" });
+      };
+
+      if (photoInput.files && photoInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          addNewItem(event.target.result);
+        };
+        reader.readAsDataURL(photoInput.files[0]);
+      } else {
+        addNewItem("");
+      }
+    });
+
+    // Start App
+    updateUI();
+  </script>
+</body>
+</html>
